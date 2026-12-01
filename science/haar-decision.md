@@ -10,7 +10,7 @@ Let $`D_j=\binom{d+j-1}{j}`$ and let $`S_X`$ be the projector onto the symmetric
 \end{aligned}
 ```
 
-For example, the assignment $`00`$ uses a third Haar moment on $`A,C,D`$ and a first moment on $`B`$. The assignment $`01`$ uses independent second moments on $`A,C`$ and $`B,D`$. The Haar identity $`\mathbb E P_a^{\otimes j}=S/D_j`$ gives the formula. For an effect $`E`$ returning **different**, the success probability is $`(1-\operatorname{Tr}(E\Delta))/2`$. With an unrestricted joint measurement, choose $`E`$ to include the negative eigenspaces of $`\Delta`$.
+For example, the assignment $`00`$ uses a third Haar moment on $`A,C,D`$ and a first moment on $`B`$. The assignment $`01`$ uses independent second moments on $`A,C`$ and $`B,D`$. The Haar identity $`\mathbb E P_a^{\otimes j}=S/D_j`$ gives the formula. For an effect $`E`$ returning **different**, the success probability is $`(1-\mathrm{Tr}(E\Delta))/2`$. With an unrestricted joint measurement, choose $`E`$ to include the negative eigenspaces of $`\Delta`$.
 
 ## Symmetry sectors
 
@@ -46,12 +46,12 @@ P_\infty=\frac34-\frac1{4d}+\frac{d-1}{24(d+1)}.
 
 Because $`\Delta`$ is block diagonal in both pair swaps, the early instrument and the late decision can both begin by reading the corresponding symmetry sector. For a classical training record it suffices to prove that $`\Delta`$ has nonnegative expectation on all product vectors across training and test in the test-symmetric sector. This gives a nonnegative conditional density difference there, for every early outcome, even for a collective training POVM. The test-antisymmetric conditional difference is already nonpositive. Thus every classical training record yields the same optimal decision rule by test symmetry.
 
-The training-antisymmetric block is already positive semidefinite on test symmetry. In the symmetric/symmetric block, use normalized vectors $`u,v\in\mathrm{Sym}^2(\mathbb C^d)`$. Set $`s=|\langle u,v\rangle|^2`$ and $`t=\operatorname{Tr}(\rho_u\rho_v)`$ for the one-body marginals. Each triple symmetrizer has expectation $`(1+2t)/3`$: the transpositions and the 3-cycles reduce to the same training/test swap expectation when the two test slots are symmetric. Each pair of symmetrizers has expectation $`(1+2t+s)/4`$, as the double swap exchanges the two pairs. Consequently the sign of the product-vector expectation of $`\Delta`$ is the sign of
+The training-antisymmetric block is already positive semidefinite on test symmetry. In the symmetric/symmetric block, use normalized vectors $`u,v\in\mathrm{Sym}^2(\mathbb C^d)`$. Set $`s=|\langle u,v\rangle|^2`$ and $`t=\mathrm{Tr}(\rho_u\rho_v)`$ for the one-body marginals. Each triple symmetrizer has expectation $`(1+2t)/3`$: the transpositions and the 3-cycles reduce to the same training/test swap expectation when the two test slots are symmetric. Each pair of symmetrizers has expectation $`(1+2t+s)/4`$, as the double swap exchanges the two pairs. Consequently the sign of the product-vector expectation of $`\Delta`$ is the sign of
 
 ```math
 d+2dt-(d+2)s\ge d(1-s)\ge 0.
 ```
 
-The first inequality uses $`s\le dt`$. Indeed, for the symmetric coefficient matrices $`U,V`$ of the pair vectors, $`s=|\operatorname{Tr}(U^\dagger V)|^2`$ and $`t=\|U^\dagger V\|_F^2`$. Matrix Cauchy–Schwarz against the $`d`$-dimensional identity gives the claim. Positive early effects are mixtures of such rank-one training effects. We conclude $`P_1=P_{\mathrm{swap}}`$.
+The first inequality uses $`s\le dt`$. Indeed, for the symmetric coefficient matrices $`U,V`$ of the pair vectors, $`s=|\mathrm{Tr}(U^\dagger V)|^2`$ and $`t=\|U^\dagger V\|_F^2`$. Matrix Cauchy–Schwarz against the $`d`$-dimensional identity gives the claim. Positive early effects are mixtures of such rank-one training effects. We conclude $`P_1=P_{\mathrm{swap}}`$.
 
 [Prediction model](model.md) · [Memory bounds and protocols](memory.md) · [Finite verification](../verification/README.md)

@@ -1,0 +1,21 @@
+# Quantum Label Parity Memory
+
+> Two unknown, independent Haar prototypes supply one labeled example each. Two late tests have independently drawn balanced labels. The learner predicts equality of the labels and can preserve at most k quantum levels and unlimited classical data across the delay.
+
+## Scientific account
+
+- [Model](science/model.md): chronology, resources, depolarization, known-prototype comparison.
+- [Haar decision](science/haar-decision.md): normalized same-minus-different density operator, unrestricted Helstrom rule, classical-record converse.
+- [Memory bounds and protocols](science/memory.md): exact symmetric-space retention threshold, a covariant compression protocol, and dimension bounds for fractional gain.
+- [Noise](science/noise.md): sharp qubit/qutrit thresholds and arbitrary-dimensional endpoint under independent depolarization.
+- [Resources](science/resources.md): supplied copies, retained dimension, and physical measurements.
+- [Related work](references/RELATED_WORK.md): model-level distinctions and inherited results.
+
+## Study and reproduce
+
+- [Milestones](learning/MILESTONES.md): 30 steps through the proof and measurement.
+- [Watrous bridge](learning/WATROUS_BRIDGE.md): prerequisites from The Theory of Quantum Information.
+- [Tutorial](learning/TUTORIAL.md): the four-qubit worked case.
+- [Verification](verification/README.md): commands and scope for exact small-case checks.
+
+Keep the test labels independent. A block of copies with one common unknown label is a different statistical task. The optimal memory applies to average prediction accuracy under the stated input distribution and physical access. Finite verification illustrates the proofs without extending their scope.
