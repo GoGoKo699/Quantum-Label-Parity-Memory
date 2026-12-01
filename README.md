@@ -10,7 +10,7 @@ For two independently Haar-drawn qubit prototypes, the answer depends on how muc
 | One qubit and a classical record | 61/96 |
 | One qutrit and a classical record | 23/36 |
 
-An arbitrary classical training measurement gives the same optimal accuracy as a SWAP test on the two late specimens alone. A qubit helps through an overlapping-plane compression of the early pair. A qutrit retains the full symmetric training sector and attains the joint Helstrom optimum. If independent depolarization shrinks each early Bloch vector by $`r`$, the qutrit alone improves accuracy throughout $`3/7<r^2\le 3/5`$ as long as each test retains nonzero contrast.
+An arbitrary classical training measurement gives the same optimal accuracy as a SWAP test on the two late specimens alone. A qubit helps through an overlapping-plane compression of the early pair. A qutrit retains the full symmetric training sector and attains the joint Helstrom optimum. If independent depolarization shrinks each early Bloch vector by $`r`$, the qutrit alone improves accuracy throughout $`3/7\lt r^2\le 3/5`$ as long as each test retains nonzero contrast.
 
 ## Run the measurement
 

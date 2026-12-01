@@ -32,7 +32,7 @@ P_k(r,q)&=P_1(r,q)+\frac{q^2(7r^2-3)_+}{288},\qquad k\ge3,
 \end{aligned}
 ```
 
-where $`x_+=\max(x,0)`$. For $`q>0`$, retaining a qutrit gives a strict advantage over every qubit memory in the interval $`3/7<r^2\le3/5`$, and the qubit optimum in that interval equals the classical-record optimum. Above $`3/5`$, both gain over the classical record and the qutrit optimum is strictly higher. At $`r=q=1`$ the three scores are $`5/8`$, $`61/96`$, and $`23/36`$.
+where $`x_+=\max(x,0)`$. For $`q>0`$, retaining a qutrit gives a strict advantage over every qubit memory in the interval $`3/7\lt r^2\le3/5`$, and the qubit optimum in that interval equals the classical-record optimum. Above $`3/5`$, both gain over the classical record and the qutrit optimum is strictly higher. At $`r=q=1`$ the three scores are $`5/8`$, $`61/96`$, and $`23/36`$.
 
 ### Upper bound for a qubit memory
 

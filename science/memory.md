@@ -53,7 +53,7 @@ P_k-P_1=\frac{D_2}{2}
 N\!\left[(\sqrt M\otimes I)H(\sqrt M\otimes I)\right].
 ```
 
-To see the upper bound, polar-decompose each Kraus operator and scale its early operator to trace one. The value scales linearly with the original trace, and these traces sum to $`D_2`$. For the lower bound, conjugate a maximizing $`M`$ by the $`U(d)`$ action on $`T`$. The objective is constant along the orbit by common-unitary invariance of $`H`$. The orbit average of the operators is $`I_T/D_2`$, so the orbit scaled by $`D_2`$ defines a complete instrument. Carathéodory's theorem yields a finite instrument with at most $`D_2^2`$ outcomes because the operator orbit has fixed trace. The maximization is over a compact set with continuous objective. Thus every cap $`k<D_2`$ gives an optimum strictly below $`P_\infty`$ when $`G>0`$.
+To see the upper bound, polar-decompose each Kraus operator and scale its early operator to trace one. The value scales linearly with the original trace, and these traces sum to $`D_2`$. For the lower bound, conjugate a maximizing $`M`$ by the $`U(d)`$ action on $`T`$. The objective is constant along the orbit by common-unitary invariance of $`H`$. The orbit average of the operators is $`I_T/D_2`$, so the orbit scaled by $`D_2`$ defines a complete instrument. Carathéodory's theorem yields a finite instrument with at most $`D_2^2`$ outcomes because the operator orbit has fixed trace. The maximization is over a compact set with continuous objective. Thus every cap $`k\lt D_2`$ gives an optimum strictly below $`P_\infty`$ when $`G>0`$.
 
 ## General bounds below the memory threshold
 
@@ -107,6 +107,6 @@ P_2=P_1+\frac{q^2(5r^2-3)_+}{192},
 P_{k\ge 3}=P_1+\frac{q^2(7r^2-3)_+}{288}.
 ```
 
-Here $`x_+=\max\{x,0\}`$. For $`3/7<r^2\le3/5`$ and $`q>0`$, a qutrit gives a gain and a qubit gives the SWAP value.
+Here $`x_+=\max\{x,0\}`$. For $`3/7\lt r^2\le3/5`$ and $`q>0`$, a qutrit gives a gain and a qubit gives the SWAP value.
 
 The attaining qubit strategy measures one of three overlapping coordinate planes of the early triplet, retains that plane’s state, and checks a maximally entangled projector in the matching late plane. The [noise calculation](noise.md#exact-frontier-for-qubits) derives the exact threshold and bounds every early instrument with one surviving qubit.
