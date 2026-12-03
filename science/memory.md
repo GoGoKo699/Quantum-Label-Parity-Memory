@@ -97,6 +97,10 @@ H_K\succeq-b(K\otimes I)\Pi_{\mathrm{sym},W\otimes W}(K^\dagger\otimes I).
 
 The partial trace of this symmetric projector over its second factor is $`(j+1)I_W/2`$. Therefore $`N(H_K)\le b(j+1)\mathrm{Tr}(K^\dagger K)/2`$, by the variational characterization of $`N`$. Sum over branches using $`\sum_K K^\dagger K=I_T`$. The success gain is at most $`b(k+1)D_2/4`$, which gives the displayed ratio.
 
+## Qutrit specimens with a two-level memory
+
+For clean qutrits the [coordinate-square receiver](qutrit-two-level.md) achieves $`P_2-P_1=1/240`$. An upper bound on the full negative spectral mass gives $`P_2-P_1\le 1/120`$.
+
 ## Exact qubit-specimen frontier
 
 For $`d=2`$, the query-only rule succeeds with $`P_1=1/2+q^2/8`$. For every $`r,q\in[0,1]`$, the exact remaining optima are

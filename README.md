@@ -12,6 +12,10 @@ For two independently Haar-drawn qubit prototypes, the answer depends on how muc
 
 An arbitrary classical training measurement gives the same optimal accuracy as a SWAP test on the two late specimens alone. A qubit helps through an overlapping-plane compression of the early pair. A qutrit retains the full symmetric training sector and attains the joint Helstrom optimum. If independent depolarization shrinks each early Bloch vector by $`r`$, the qutrit alone improves accuracy throughout $`3/7\lt r^2\le 3/5`$ as long as each test retains nonzero contrast.
 
+For clean qutrit specimens, one carried qubit raises accuracy from $`2/3`$ to $`161/240`$. The gain of $`1/240`$ is attained by a finite instrument using coordinate-square planes, and no two-level receiver can gain more than $`1/120`$. [Qutrit construction and bound](science/qutrit-two-level.md)
+
+For a different qutrit source, the same instrument-and-conditional-test method improves exchange-sector parity readout. [Werner-Parity-Readout](https://github.com/GoGoKo699/Werner-Parity-Readout)
+
 ## Run the measurement
 
 1. Measure the exchange symmetry of the labeled training pair. Remember which sector occurred. For the qutrit protocol, store the symmetric-sector state in a three-level memory. For the qubit protocol, compress it into one of three overlapping two-dimensional planes and record the plane index. Discard the state on an antisymmetric training outcome.

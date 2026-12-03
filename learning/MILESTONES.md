@@ -372,6 +372,6 @@ Use the [Watrous bridge](WATROUS_BRIDGE.md) for the supporting textbook sections
 
 **Dependencies.** M12, M15, M17, M19, M22, M25, M27–M29.
 
-**Conceptual connection.** The project isolates the coherence needed for a parity decision about two unknown-class tests under a fixed copy and timing model.
+**Conceptual connection.** The project isolates the coherence needed for a parity decision under a fixed copy and timing model. For qutrits, complete the coordinate-square plane into a finite instrument and compare its negative spectral mass with the unrestricted bound.
 
-**Sources.** [Resource account](../science/resources.md).
+**Sources.** [Resource account](../science/resources.md) · [Qutrit two-level carry](../science/qutrit-two-level.md).
