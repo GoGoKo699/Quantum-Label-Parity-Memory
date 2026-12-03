@@ -14,4 +14,6 @@ The script uses exact rational and symbolic arithmetic.
 - It traces out the specified specimens and checks the [unrestricted depolarization threshold](../science/noise.md#unrestricted-noisy-endpoint-in-dimension-d) in all three dimensions.
 - For qubit specimens it independently expands the noise in Pauli coordinates, checks that all three plane Kraus effects sum to the identity, and verifies the late decision projectors, spectra, and success probabilities at the exact qubit and qutrit noise thresholds.
 
+- For qutrit specimens, it checks the coordinate-square and disjoint-support seed spectra, verifies the finite orbit resolution, and checks the moment identities and a branch with two negative eigenvalues.
+
 The [scientific account](../science/model.md) gives the hypotheses and the arguments for arbitrary dimension and memory instruments.

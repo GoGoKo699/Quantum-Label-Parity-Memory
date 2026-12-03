@@ -352,7 +352,113 @@ def check_qubit():
     )
 
 
+def haar_second_moment(p22, occupations):
+    a, b, c = sp.symbols("a b c", real=True)
+    u = (a, b, c)
+    diagonal = [occupations.index((i, i)) for i in range(3)]
+
+    def late_block(row, col):
+        return p22[6 * row:6 * (row + 1), 6 * col:6 * (col + 1)]
+
+    maps = [
+        sum((u[i] * late_block(row, col) for i, row in enumerate(diagonal)), sp.zeros(6))
+        for col in range(6)
+    ]
+    matrix = sp.Matrix(6, 6, lambda i, j: sp.expand((maps[i].T * maps[j]).trace()))
+    norm_square = sum(x ** 2 for x in u)
+    for i, j in product(range(6), repeat=2):
+        x, y = occupations[i]
+        z, w = occupations[j]
+        if x == y and z == w:
+            expected = (u[x] * u[z] + ((norm_square + u[x] ** 2) if x == z else 0)) / 9
+        elif i == j:
+            other = next(k for k in range(3) if k not in (x, y))
+            expected = (u[x] ** 2 + u[y] ** 2) / 6 + u[other] ** 2 / 9
+        else:
+            expected = 0
+        assert sp.expand(matrix[i, j] - expected) == 0
+
+    # The plane-restricted moment uses the squared norms of three vectors.
+    # Check the scalar polynomial bounds used after the Takagi reduction.
+    x, k, m = sp.symbols("x k m", real=True)
+
+    def envelope(p):
+        return 1 + 5 * p - 9 * p**2 + 3 * p**3
+
+    def g(p):
+        return 2 - sp.Rational(16, 3) * p + 8 * p**2
+
+    assert sp.expand(envelope(x) + g(x) - 3) == -x / 3 - x**2 + 3 * x**3
+    half_case = 3 - envelope(m) - (1 - m) * g(m) - m * g(sp.Rational(1, 2))
+    assert sp.expand(half_case - m * (15 * m**2 - 13 * m + 3) / 3) == 0
+    S = m * (1 - m) + (1 + 3 * m) * k * (1 - m - k)
+    last_case = 3 - 4 * S - (1 - m) * g(m) - m * g(k)
+    assert sp.expand(last_case).coeff(k, 2) == 4 * m + 4
+    assert sp.expand(sp.discriminant(last_case, k) -
+                  16 * m * (9 * m**3 - 24 * m**2 + 22 * m - 9) / 9) == 0
+
+
+
+def check_qutrit_two_level():
+    """Reconstruct the clean qutrit compression from tensor permutations."""
+    d = 3
+    digits = tuple(range(d))
+    occupations = tuple((i, i) for i in digits) + tuple(combinations(digits, 2))
+    basis = symmetric_pair_basis(d, normalized=True)
+    lifted = tensor(basis, basis)
+    exchange = lifted.T * slot_permutation(d, (2, 3, 0, 1)) * lifted
+    sym4 = (lifted.T * symmetrizer(d, (0, 1, 2, 3)) * lifted).applyfunc(sp.simplify)
+    h = (3 * sp.eye(36) - 13 * exchange + 18 * sym4) / 10
+    same, different = moments(d)
+    assert (144 * lifted.T * (same - different) * lifted).applyfunc(sp.simplify) == h
+
+    q = sp.Rational
+    spectra = (
+        {q(-1, 5): 1, q(3, 10): 4, q(2, 5): 2, q(3, 5): 4, q(4, 5): 1},
+        {
+            q(-1, 5): 1, q(1, 10): 1, q(3, 10): 2, q(2, 5): 1, q(9, 20): 2,
+            q(3, 5): 4, q(4, 5): 1,
+        },
+    )
+    for plane, expected in zip((((0, 0), (1, 1)), ((0, 0), (1, 2))), spectra):
+        indices = [6 * occupations.index(u) + j for u in plane for j in range(6)]
+        assert (h.extract(indices, indices) / 2).eigenvals() == expected
+
+    # Compare a plane that has two negative eigenvalues before Kraus normalization.
+    left = sp.Matrix([[1, 0, -1, -1, 0, 0], [0, 1, -1, 1, 0, 0]]) / sp.sqrt(3)
+    assert left * left.T == sp.eye(2)
+    lifted_plane = tensor(left, sp.eye(6))
+    characteristic = (lifted_plane * h * lifted_plane.T).charpoly()
+    x = characteristic.gen
+    assert sp.expand(characteristic.as_expr() - (
+        (x - q(8, 5)) * (x - q(6, 5))**3 * (x - q(4, 5))**3 * (x - q(2, 5))
+        * (x**2 - x - q(4, 25))**2
+    )) == 0
+
+    # The phase sums from the three Fourier bases kill different occupation
+    # characters. Each square occurs in two of the three planes in its basis.
+    chars = [((i + j) % d, (i * i + j * j) % d) for i, j in occupations]
+    for (i, (a, b)), (j, (c, e)) in product(enumerate(chars), repeat=2):
+        residues = [(p * (a - c) + q * (b - e)) % d for p, q in product(digits, repeat=2)]
+        assert [residues.count(r) for r in digits] == ([9, 0, 0] if i == j else [3] * 3)
+    diagonal = [(1 if i == j else 2) + int(i == j) for i, j in occupations]
+    assert sp.diag(*diagonal) == 2 * sp.eye(6)
+    assert sp.diag(*diagonal) / 2 == sp.eye(6)
+
+    p22 = (sp.eye(36) + exchange) / 2 - sym4
+    assert (p22 * p22 - p22).applyfunc(sp.simplify) == sp.zeros(36)
+    assert p22.trace() == 6
+    haar_second_moment(p22, occupations)
+    gain = q(6, 288) * q(1, 5)
+    cap = q(18, 25) * (q(5, 6) * q(1, 2) + q(5, 12) * q(1, 3))
+    upper = q(6, 288) * cap
+    assert gain == q(1, 240) and upper == q(1, 120)
+    assert q(2, 3) + gain == q(161, 240)
+    print(f"Qutrit two-level carry: SWAP 2/3, gain {gain}, gain upper bound {upper}.")
+
+
 if __name__ == "__main__":
     for dimension in (2, 3, 4):
         check_clean(dimension)
     check_qubit()
+    check_qutrit_two_level()

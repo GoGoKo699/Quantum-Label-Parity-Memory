@@ -7,6 +7,7 @@ Two late test labels may each be hard to predict, and their errors can be correl
 | What arrives before and after the memory boundary? | [Prediction experiment](model.md) |
 | Where does the extra Bayesian gain come from? | [Haar moments and Bayes signs](haar-decision.md) |
 | How many retained levels recover it? | [Exact threshold and quantitative bounds](memory.md) |
+| How much can a qubit carry when each specimen is a qutrit? | [Qutrit two-level carry](qutrit-two-level.md) |
 | When is storing a qubit equivalent to storing no quantum data? | [Depolarized specimens](noise.md) |
 | What do the measurements consume? | [Resource account](resources.md) |
 

@@ -26,6 +26,10 @@ The educational anchor is **John Watrous, *The Theory of Quantum Information***,
 | Weighted difference in binary discrimination | The project uses $`\Delta=\rho_{\mathrm{same}}-\rho_{\mathrm{different}}`$. The priors are $`1/2`$, so the weight enters the success formula as a separate factor of $`1/2`$. |
 | The Kraus representation of a completely positive map | $`K_j`$ describes an early branch from training to a $`k`$-dimensional memory. The late different-label effect $`F_j`$ acts on that memory and the two queries. |
 
+## Keep two levels of qutrit training
+
+Use the symmetric-space and averaging results in [Watrous §§7.1–7.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.7.pdf) to connect one coordinate-square plane to a complete instrument. Use the conditional Helstrom test from Theorem 3.4 and compare its negative spectral mass with the two partial-trace bounds for arbitrary planes. [Qutrit two-level carry](../science/qutrit-two-level.md)
+
 ## Build the four-register decision
 
 Use different moments for the two source-label conditions. If both tests come from the source that supplied $`A`$, then $`A,C,D`$ share one Haar direction. Their moment is $`S_{ACD}/D_3`$, while the independently drawn specimen $`B`$ averages to $`I/d`$. If the tests come from different sources, the repeated positions form two independent pairs, for example $`AC`$ and $`BD`$. Swap the assignments to account for the second equally likely pattern in each case. The [Haar decision proof](../science/haar-decision.md) derives the resulting operators and their exchange sectors.
